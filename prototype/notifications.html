@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mealiva — Notifications</title>
+  <style>
+    :root {
+      --primary: #2e7d32;
+      --primary-dark: #1b5e20;
+      --bg: #fafafa;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      background: #e5e7eb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      color: var(--text);
+    }
+    .phone {
+      width: 375px;
+      height: 760px;
+      background: var(--bg);
+      border-radius: 28px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+      border: 8px solid #111827;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .header {
+      background: var(--primary);
+      color: white;
+      padding: 16px;
+      font-weight: 700;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+    }
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .btn {
+      flex: 1;
+      padding: 9px;
+      border: none;
+      border-radius: 8px;
+      background: var(--primary);
+      color: white;
+      font-weight: 600;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .btn.secondary { background: #e5e7eb; color: var(--text); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+    .card.unread {
+      border-left: 4px solid var(--primary);
+      background: #f0fdf4;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 600;
+      background: #dcfce7;
+      color: #166534;
+    }
+    .muted { color: var(--muted); font-size: 12px; }
+    a { color: white; font-size: 13px; text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <div class="header">
+      <span>Notifications (<span id="unreadCount">2</span>)</span>
+      <a href="home.html">Home</a>
+    </div>
+
+    <div class="content">
+      <div class="toolbar">
+        <button class="btn secondary" onclick="markAllRead()">Mark All Read</button>
+        <button class="btn" onclick="simulateNotification()">+ Simulate Alert</button>
+      </div>
+
+      <div id="notifList"></div>
+    </div>
+  </div>
+
+  <script>
+    const notifications = [
+      { id: 1, type: 'New Meal', title: 'New meal nearby: Homemade Pasta', body: 'Sarah M. shared 2 portions 0.4 km away.', time: '5m ago', unread: true },
+      { id: 2, type: 'Request', title: 'New incoming request', body: 'Jamie L. requested 1 portion of Vegetable Biryani.', time: '18m ago', unread: true },
+      { id: 3, type: 'Update', title: 'Request Accepted', body: 'Maya L. accepted your request for Quinoa Salad Bowl.', time: '1h ago', unread: false }
+    ];
+
+    function markAllRead() {
+      notifications.forEach(n => n.unread = false);
+      render();
+    }
+
+    function toggleRead(id) {
+      const n = notifications.find(item => item.id === id);
+      if (n) n.unread = false;
+      render();
+    }
+
+    function simulateNotification() {
+      notifications.unshift({
+        id: Date.now(),
+        type: 'New Meal',
+        title: 'Freshly posted: Paneer Tikka Wrap',
+        body: 'Arjun S. shared 3 portions in your area.',
+        time: 'Just now',
+        unread: true
+      });
+      render();
+    }
+
+    function render() {
+      const unread = notifications.filter(n => n.unread).length;
+      document.getElementById('unreadCount').textContent = unread;
+      document.getElementById('notifList').innerHTML = notifications.map(n => `
+        <div class="card ${n.unread ? 'unread' : ''}" onclick="toggleRead(${n.id})">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+            <span class="badge">${n.type}</span>
+            <span class="muted">${n.time}</span>
+          </div>
+          <strong style="font-size:14px;">${n.title}</strong>
+          <div class="muted" style="margin-top:4px;">${n.body}</div>
+        </div>
+      `).join('');
+    }
+
+    render();
+  </script>
+</body>
+</html>
