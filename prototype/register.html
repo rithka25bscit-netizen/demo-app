@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mealiva — User Registration</title>
+  <style>
+    :root {
+      --primary: #2e7d32;
+      --primary-dark: #1b5e20;
+      --bg: #fafafa;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --error: #dc2626;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      background: #e5e7eb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      color: var(--text);
+    }
+    .phone {
+      width: 375px;
+      height: 760px;
+      background: var(--bg);
+      border-radius: 28px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+      border: 8px solid #111827;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .header {
+      background: var(--primary);
+      color: white;
+      padding: 16px;
+      font-weight: 700;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 12px;
+      font-size: 14px;
+      background: white;
+    }
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: var(--primary);
+      color: white;
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+    .btn:hover { background: var(--primary-dark); }
+    .error-msg {
+      color: var(--error);
+      font-size: 13px;
+      margin-bottom: 10px;
+      display: none;
+    }
+    .success-box {
+      background: #dcfce7;
+      color: #166534;
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      display: none;
+      margin-top: 12px;
+    }
+    .muted { color: var(--muted); font-size: 13px; text-align: center; margin-top: 14px; }
+    a { color: var(--primary); font-weight: 600; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <div class="header">
+      <span>Create Account</span>
+      <a href="index.html" style="color:white; font-size:13px;">Back</a>
+    </div>
+
+    <div class="content">
+      <p style="margin-top:0; color:var(--muted); font-size:13px;">
+        Join Mealiva to share surplus meals or find home-cooked food nearby.
+      </p>
+
+      <form id="registerForm" onsubmit="handleRegister(event)">
+        <label for="fullName">Full Name</label>
+        <input type="text" id="fullName" placeholder="e.g., Alex Kumar" required />
+
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="alex@example.com" required />
+
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" placeholder="+91 98765 43210" required />
+
+        <label for="area">Neighborhood / Area</label>
+        <input type="text" id="area" placeholder="e.g., Downtown / Indiranagar" required />
+
+        <label for="diet">Dietary Preference</label>
+        <select id="diet">
+          <option value="None">No Specific Preference</option>
+          <option value="Vegetarian">Vegetarian</option>
+          <option value="Vegan">Vegan</option>
+          <option value="Halal">Halal</option>
+          <option value="Gluten-Free">Gluten-Free</option>
+        </select>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Minimum 6 characters" minlength="6" required />
+
+        <label for="confirmPassword">Confirm Password</label>
+        <input type="password" id="confirmPassword" placeholder="Re-enter password" minlength="6" required />
+
+        <div id="errorMsg" class="error-msg"></div>
+
+        <button type="submit" class="btn">Register</button>
+      </form>
+
+      <div id="successBox" class="success-box">
+        <strong>Registration Successful!</strong><br />
+        Welcome to Mealiva, <span id="registeredName"></span>.
+        <div style="margin-top:8px;">
+          <a href="index.html">Go to Login / Discover →</a>
+        </div>
+      </div>
+
+      <p class="muted">
+        Already have an account? <a href="index.html">Log In</a>
+      </p>
+    </div>
+  </div>
+
+  <script>
+    function handleRegister(e) {
+      e.preventDefault();
+      const name = document.getElementById('fullName').value.trim();
+      const pass = document.getElementById('password').value;
+      const confirm = document.getElementById('confirmPassword').value;
+      const errorEl = document.getElementById('errorMsg');
+      const successEl = document.getElementById('successBox');
+
+      if (pass !== confirm) {
+        errorEl.textContent = 'Passwords do not match.';
+        errorEl.style.display = 'block';
+        return;
+      }
+
+      errorEl.style.display = 'none';
+      document.getElementById('registeredName').textContent = name;
+      successEl.style.display = 'block';
+      document.getElementById('registerForm').reset();
+    }
+  </script>
+</body>
+</html>
